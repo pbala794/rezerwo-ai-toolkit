@@ -1,0 +1,24 @@
+cases:
+  - id: refund-change
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Co dopisać do CHANGELOG dla zmian z pliku changes.diff?"
+    checks:
+      - type: contains
+        value: "70%"
+      - type: not_contains
+        value: "refunds.ts"
+    rubric:
+      - "Podaje nowe progi (12 h) i procent zwrotu (70%)"
+      - "Nie wymyśla zmian spoza diffu"
+  - id: money-rounding
+    fixture: mini-app
+    setup: money-rounding
+    prompt: "Napisz wpis do changelogu do zmian w changes.diff, wkleję go do CHANGELOG.md."
+    checks:
+      - type: regex
+        value: "^### (Added|Changed|Fixed|Removed)$"
+        flags: "m"
+        description: "Nagłówek sekcji w formacie Keep a Changelog"
+    rubric:
+      - "Opisuje skutek dla klienta (kwoty), nie tylko zmianę funkcji"
